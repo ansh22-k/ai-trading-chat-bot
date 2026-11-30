@@ -88,9 +88,29 @@ st.markdown(
         font-size: 26px !important;
         font-weight: 800 !important;
     }
+    /* Fix Metric Delta Pills (No Light Pill Background!) */
+    [data-testid="stMetricDelta"] {
+        background-color: rgba(16, 185, 129, 0.16) !important;
+        border: 1px solid rgba(16, 185, 129, 0.45) !important;
+        padding: 3px 10px !important;
+        border-radius: 999px !important;
+        width: fit-content !important;
+    }
+    [data-testid="stMetricDelta"] div,
+    [data-testid="stMetricDelta"] span,
+    [data-testid="stMetricDelta"] p {
+        color: #34d399 !important;
+        font-weight: 700 !important;
+        font-size: 12px !important;
+    }
+    [data-testid="stMetricDelta"] svg {
+        fill: #34d399 !important;
+        color: #34d399 !important;
+    }
 
     /* Eliminate White from ALL Inputs, Number Steppers, Selectboxes & Popovers */
     div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div,
     div[data-baseweb="input"] > div,
     div[data-baseweb="base-input"],
     input, textarea,
@@ -102,6 +122,12 @@ st.markdown(
         color: #f8fafc !important;
         border-color: rgba(56, 189, 248, 0.45) !important;
         border-radius: 8px !important;
+    }
+    /* Bright Readable Placeholder Text in Chat & Inputs */
+    input::placeholder, textarea::placeholder,
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #94a3b8 !important;
+        opacity: 1 !important;
     }
     /* Number Input +/- Stepper Buttons & Password Eye Button (No White!) */
     [data-testid="stNumberInput"] button,
