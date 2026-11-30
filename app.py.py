@@ -725,6 +725,11 @@ def main() -> None:
 
         decision = st.session_state.latest_decision
         sig_color = {"BUY": "#10b981", "SELL": "#f43f5e", "HOLD": "#f59e0b"}.get(decision["signal"], "#f59e0b")
+        gate_bg = {
+            "BUY": "rgba(16, 185, 129, 0.14)",
+            "SELL": "rgba(244, 63, 94, 0.14)",
+            "HOLD": "rgba(245, 158, 11, 0.14)",
+        }.get(decision["signal"], "rgba(245, 158, 11, 0.14)")
 
         st.markdown(
             f"""
@@ -740,16 +745,12 @@ def main() -> None:
                     TAKE PROFIT: <b style="color:#10b981;">${decision['tp']:.2f}</b>
                 </div>
             </div>
+            <div style="padding: 14px 18px; border-radius: 12px; background: {gate_bg}; border: 1px solid {sig_color}; color: #f8fafc; font-weight: 600; font-size: 14px; margin-bottom: 14px;">
+                🛡️ {decision['gate_status']}
+            </div>
             """,
             unsafe_allow_html=True,
         )
-
-        if decision["signal"] == "BUY":
-            st.success(decision["gate_status"])
-        elif decision["signal"] == "SELL":
-            st.error(decision["gate_status"])
-        else:
-            st.warning(decision["gate_status"])
 
         # Data Transparency & Audit Log Tabs
         tab_ohlc, tab_audit = st.tabs(["📊 Raw OHLC Market Feed", f"📜 Signal Audit Log ({len(st.session_state.audit_log)})"])
