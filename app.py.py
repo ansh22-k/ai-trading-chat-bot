@@ -1,3 +1,4 @@
+
 """
 Ai trading chat bot — XAUUSD Autonomous Market Intelligence (Python Edition)
 Built with Streamlit, Pandas, NumPy, Plotly, and Google GenAI (optional).
@@ -239,6 +240,44 @@ st.markdown(
         background-color: #0e1628 !important;
         border: 1px solid rgba(56, 189, 248, 0.3) !important;
         border-radius: 10px !important;
+    }
+
+    .dark-table-wrap {
+        max-height: 340px;
+        overflow: auto;
+        border-radius: 12px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: #0c1322;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .dark-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: monospace;
+        font-size: 13px;
+        color: #f1f5f9;
+    }
+    .dark-table th {
+        position: sticky;
+        top: 0;
+        background: linear-gradient(90deg, #131e36, #192644);
+        color: #fbbf24;
+        text-align: left;
+        padding: 11px 14px;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.4);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .dark-table td {
+        padding: 9px 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        white-space: nowrap;
+    }
+    .dark-table tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.02);
+    }
+    .dark-table tr:hover {
+        background-color: rgba(56, 189, 248, 0.12);
     }
 
     /* Multicolor Tabs */
@@ -779,14 +818,38 @@ def main() -> None:
         )
 
         # Data Transparency & Audit Log Tabs
+        def render_dark_table(dataframe: pd.DataFrame) -> None:
+            headers = "".join(f"<th>{col}</th>" for col in dataframe.columns)
+            rows_html = []
+            for _, row in dataframe.iterrows():
+                cells = []
+                for col, val in row.items():
+                    style = ""
+                    if col == "High" or val == "BUY":
+                        style = "color:#34d399; font-weight:700;"
+                    elif col == "Low" or val == "SELL":
+                        style = "color:#fb7185; font-weight:700;"
+                    elif col in ("Close", "EMA20") or val == "HOLD":
+                        style = "color:#fde047; font-weight:700;"
+                    elif col in ("EMA50", "Volume"):
+                        style = "color:#38bdf8;"
+                    cells.append(f"<td style='{style}'>{val}</td>")
+                rows_html.append(f"<tr>{''.join(cells)}</tr>")
+            table_html = (
+                f"<div class='dark-table-wrap'><table class='dark-table'>"
+                f"<thead><tr>{headers}</tr></thead>"
+                f"<tbody>{''.join(rows_html)}</tbody></table></div>"
+            )
+            st.markdown(table_html, unsafe_allow_html=True)
+
         tab_ohlc, tab_audit = st.tabs(["📊 Raw OHLC Market Feed", f"📜 Signal Audit Log ({len(st.session_state.audit_log)})"])
         with tab_ohlc:
-            st.dataframe(df.tail(12).iloc[::-1], use_container_width=True, hide_index=True)
+            render_dark_table(df.tail(12).iloc[::-1])
 
         with tab_audit:
             if st.session_state.audit_log:
                 audit_df = pd.DataFrame(st.session_state.audit_log)
-                st.dataframe(audit_df, use_container_width=True, hide_index=True)
+                render_dark_table(audit_df)
                 csv_data = audit_df.to_csv(index=False).encode("utf-8")
                 st.download_button(
                     label="⬇️ Export Signal Audit CSV",
