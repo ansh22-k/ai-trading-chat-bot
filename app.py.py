@@ -31,21 +31,80 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
-        background-color: #07090f;
-        color: #f8fafc;
+    /* Force full dark theme across main app, header, and sidebar */
+    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+        background-color: #07090f !important;
+        color: #f8fafc !important;
     }
+    [data-testid="stSidebar"] {
+        background-color: #0c101c !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    /* Ensure all standard text, labels, markdown, and headings are bright white/slate */
+    .stApp p, .stApp span, .stApp label, .stApp li,
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] label, [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: #f1f5f9 !important;
+    }
+    /* High-contrast Metric Cards */
     div[data-testid="stMetric"] {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 12px 16px;
-        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        padding: 14px 16px !important;
+        border-radius: 12px !important;
+    }
+    div[data-testid="stMetricLabel"] p {
+        color: #94a3b8 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stMetricValue"] div {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
+    /* High-contrast Secondary Buttons (Quick Prompts) */
+    .stButton > button[kind="secondary"] {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+    .stButton > button[kind="secondary"]:hover {
+        background-color: #334155 !important;
+        border-color: #f59e0b !important;
+        color: #fbbf24 !important;
+    }
+    /* Primary CTA Button */
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(90deg, #f59e0b, #eab308) !important;
+        color: #07090f !important;
+        font-weight: 800 !important;
+        border: none !important;
+    }
+    .stButton > button[kind="primary"] p {
+        color: #07090f !important;
+    }
+    /* Inputs & Dropdowns */
+    div[data-baseweb="select"] > div, input {
+        background-color: #111827 !important;
+        color: #f8fafc !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+    /* Chat Messages Visibility */
+    [data-testid="stChatMessage"] {
+        background-color: rgba(30, 41, 59, 0.7) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 12px !important;
+        padding: 12px !important;
+    }
+    [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] strong {
+        color: #f8fafc !important;
     }
     .signal-box {
         padding: 18px;
         border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(15, 23, 42, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(15, 23, 42, 0.85);
         margin-bottom: 12px;
     }
     </style>
