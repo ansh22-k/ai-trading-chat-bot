@@ -31,20 +31,25 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    /* Rich Cosmic Dark Canvas with Subtle Multicolor Radial Glows */
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-        background: radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 40%),
-                    radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.14) 0%, transparent 45%),
-                    #090d16 !important;
-        color: #ffffff !important;
+    /* Deep Cosmic Dark Canvas — Zero White Backgrounds Anywhere */
+    html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
+    [data-testid="stBottom"], [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] {
+        background: radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 85%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+                    radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.08) 0%, transparent 55%),
+                    #070b14 !important;
+        color: #f8fafc !important;
     }
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0e1424 0%, #090d16 100%) !important;
-        border-right: 1px solid rgba(56, 189, 248, 0.25) !important;
+
+    /* Multicolor Accent Sidebar */
+    [data-testid="stSidebar"], [data-testid="stSidebar"] > div {
+        background: linear-gradient(180deg, #0d1324 0%, #090e1c 100%) !important;
+        border-right: 1px solid rgba(56, 189, 248, 0.35) !important;
     }
-    /* Crisp, High-Visibility Typography */
+
+    /* Vibrant Multicolor Headings & Crisp Text */
     .stApp h1 {
-        background: linear-gradient(90deg, #fde047, #f59e0b, #38bdf8);
+        background: linear-gradient(90deg, #fde047, #f59e0b, #38bdf8, #c084fc);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: 800 !important;
@@ -53,109 +58,181 @@ st.markdown(
         color: #38bdf8 !important;
         font-weight: 700 !important;
     }
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+        color: #fbbf24 !important;
+    }
     .stApp p, .stApp span, .stApp label, .stApp li,
     [data-testid="stSidebar"] p, [data-testid="stSidebar"] span,
-    [data-testid="stSidebar"] label, [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
-        color: #f8fafc !important;
+    [data-testid="stSidebar"] label {
+        color: #f1f5f9 !important;
     }
-    /* Multicolor Accent Metric Cards */
+
+    /* Multicolor Neon-Bordered Metric Cards */
     div[data-testid="stMetric"] {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96)) !important;
-        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        background: linear-gradient(135deg, #131c31 0%, #0c1222 100%) !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
         border-top: 3px solid #f59e0b !important;
         padding: 16px 18px !important;
         border-radius: 14px !important;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
     }
     div[data-testid="stMetricLabel"] p {
-        color: #93c5fd !important;
+        color: #7dd3fc !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
     }
     div[data-testid="stMetricValue"] div {
-        color: #ffffff !important;
+        color: #fde047 !important;
         font-size: 26px !important;
         font-weight: 800 !important;
     }
-    /* Vibrant Multicolor Secondary Buttons (Quick Prompts) */
-    .stButton > button[kind="secondary"] {
-        background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+
+    /* Eliminate White from ALL Inputs, Number Steppers, Selectboxes & Popovers */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="base-input"],
+    input, textarea,
+    [data-testid="stNumberInput"] div,
+    [data-testid="stNumberInput"] input,
+    [data-testid="stTextInput"] div,
+    [data-testid="stTextInput"] input {
+        background-color: #111a2e !important;
+        color: #f8fafc !important;
+        border-color: rgba(56, 189, 248, 0.45) !important;
+        border-radius: 8px !important;
+    }
+    /* Number Input +/- Stepper Buttons & Password Eye Button (No White!) */
+    [data-testid="stNumberInput"] button,
+    [data-testid="stTextInput"] button {
+        background-color: #1e293b !important;
+        color: #fbbf24 !important;
+        border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    [data-testid="stNumberInput"] button:hover,
+    [data-testid="stTextInput"] button:hover {
+        background-color: #0284c7 !important;
+        color: #ffffff !important;
+    }
+    div[data-baseweb="select"] span, div[data-baseweb="select"] svg {
+        color: #38bdf8 !important;
+        fill: #38bdf8 !important;
+    }
+    /* Dropdown Popover Menu (No White!) */
+    div[data-baseweb="popover"], div[data-baseweb="popover"] > div,
+    ul[role="listbox"], ul[role="listbox"] li {
+        background-color: #111a2e !important;
+        color: #f8fafc !important;
+    }
+    ul[role="listbox"] li:hover, ul[role="listbox"] li[aria-selected="true"] {
+        background-color: #1d4ed8 !important;
+        color: #fde047 !important;
+    }
+
+    /* Multicolor Secondary Buttons & Download Buttons */
+    .stButton > button[kind="secondary"],
+    [data-testid="stDownloadButton"] > button {
+        background: linear-gradient(135deg, #162447, #1f2937) !important;
         color: #38bdf8 !important;
         border: 1px solid #38bdf8 !important;
         border-radius: 10px !important;
-        font-weight: 600 !important;
+        font-weight: 700 !important;
     }
-    .stButton > button[kind="secondary"]:hover {
-        background: linear-gradient(135deg, #0284c7, #2563eb) !important;
-        color: #ffffff !important;
-        border-color: #7dd3fc !important;
+    .stButton > button[kind="secondary"]:hover,
+    [data-testid="stDownloadButton"] > button:hover {
+        background: linear-gradient(135deg, #0284c7, #7c3aed) !important;
+        color: #fde047 !important;
+        border-color: #c084fc !important;
     }
-    /* Glowing Gold/Amber Primary CTA Button */
+
+    /* Glowing Gold-Amber-Coral Primary CTA Button */
     .stButton > button[kind="primary"] {
         background: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316) !important;
-        color: #090d16 !important;
+        color: #070b14 !important;
         font-weight: 800 !important;
         font-size: 15px !important;
         border-radius: 12px !important;
         border: none !important;
-        box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4) !important;
+        box-shadow: 0 4px 20px rgba(245, 158, 11, 0.45) !important;
     }
     .stButton > button[kind="primary"] p {
-        color: #090d16 !important;
+        color: #070b14 !important;
         font-weight: 800 !important;
     }
-    /* High-Contrast Dropdowns, Number Inputs & Text Inputs */
-    div[data-baseweb="select"] > div, input, [data-testid="stNumberInput"] input {
-        background-color: #162033 !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(148, 163, 184, 0.35) !important;
-        border-radius: 8px !important;
-    }
-    div[data-baseweb="select"] span {
-        color: #ffffff !important;
-    }
-    /* Dropdown Popover Menu Items */
-    ul[role="listbox"] {
-        background-color: #162033 !important;
-    }
-    ul[role="listbox"] li {
-        color: #ffffff !important;
-    }
-    /* Vibrant AI Copilot Chat Bubbles */
-    [data-testid="stChatMessage"] {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(17, 24, 39, 0.95)) !important;
+
+    /* Multicolor Chat Container, Bubbles & Bottom Chat Input Bar (Zero White!) */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #0c1322 !important;
         border: 1px solid rgba(168, 85, 247, 0.35) !important;
-        border-left: 4px solid #38bdf8 !important;
+        border-radius: 14px !important;
+    }
+    [data-testid="stChatMessage"] {
+        background: linear-gradient(135deg, #151f38 0%, #10172a 100%) !important;
+        border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        border-left: 4px solid #c084fc !important;
         border-radius: 12px !important;
         padding: 14px !important;
     }
-    [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] strong {
-        color: #f8fafc !important;
+    [data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li {
+        color: #f1f5f9 !important;
         font-size: 14px !important;
     }
-    /* Chat Input Bar */
-    [data-testid="stChatInput"] textarea {
-        background-color: #162033 !important;
-        color: #ffffff !important;
-        border: 1px solid #38bdf8 !important;
+    [data-testid="stChatMessage"] strong {
+        color: #fbbf24 !important;
     }
-    /* Tabs Styling */
-    button[data-baseweb="tab"] p {
-        color: #cbd5e1 !important;
+    [data-testid="stChatInput"], [data-testid="stChatInput"] > div {
+        background-color: #111a2e !important;
+        border: 1px solid #38bdf8 !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stChatInput"] textarea {
+        background-color: #111a2e !important;
+        color: #f8fafc !important;
+    }
+    [data-testid="stChatInput"] button {
+        background-color: #f59e0b !important;
+        color: #070b14 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Dark Alerts (Success / Warning / Error) — No White Tint */
+    [data-testid="stAlert"] {
+        background-color: #111c33 !important;
+        border: 1px solid rgba(251, 191, 36, 0.45) !important;
+        color: #fde047 !important;
+        border-radius: 10px !important;
+    }
+    [data-testid="stAlert"] p {
+        color: #f8fafc !important;
         font-weight: 600 !important;
+    }
+
+    /* Dark DataFrame / Tables — No White Background */
+    [data-testid="stDataFrame"], [data-testid="stDataFrame"] > div {
+        background-color: #0e1628 !important;
+        border: 1px solid rgba(56, 189, 248, 0.3) !important;
+        border-radius: 10px !important;
+    }
+
+    /* Multicolor Tabs */
+    button[data-baseweb="tab"] {
+        background-color: transparent !important;
+    }
+    button[data-baseweb="tab"] p {
+        color: #94a3b8 !important;
+        font-weight: 700 !important;
     }
     button[data-baseweb="tab"][aria-selected="true"] p {
         color: #fbbf24 !important;
     }
+
     .signal-box {
         padding: 20px;
         border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: linear-gradient(135deg, rgba(22, 32, 51, 0.95), rgba(12, 18, 32, 0.98));
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(192, 132, 252, 0.35);
+        background: linear-gradient(135deg, #15203b 0%, #0d1426 100%);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
         margin-bottom: 12px;
     }
     </style>
